@@ -1,3 +1,4 @@
+import 'package:engineer1_comp/widgets/sub_nav_button.dart';
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
 import 'package:go_router/go_router.dart';
@@ -75,6 +76,10 @@ class _MainScreenState extends State<MainScreen> {
                       onTap: () => context.go('/info'),
                     ),
                     GlobalNavButton(
+                      title: 'Service',
+                      onTap: () => context.go('/service'),
+                    ),
+                    GlobalNavButton(
                       title: 'Project',
                       onTap: () {
                         showDialog(
@@ -86,23 +91,19 @@ class _MainScreenState extends State<MainScreen> {
                         );
                       },
                     ),
-                    GlobalNavButton(
-                      title: 'Contact',
-                      onTap: () => context.go('/contact'),
-                    ),
                   ],
                 ),
                 const SizedBox(height: 40.0),
-                // Row(
-                //   spacing: 32.0,
-                //   mainAxisAlignment: MainAxisAlignment.center,
-                //   children: [
-                //     SubNavButton(
-                //       title: 'Contact',
-                //       onPressed: () => context.go('/contact'),
-                //     ),
-                //   ],
-                // ),
+                Row(
+                  spacing: 32.0,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    SubNavButton(
+                      title: 'Contact',
+                      onPressed: () => context.go('/contact'),
+                    ),
+                  ],
+                ),
               ],
             ),
           ),
