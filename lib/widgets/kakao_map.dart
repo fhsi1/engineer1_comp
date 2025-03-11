@@ -75,7 +75,7 @@ class _KakaoMapState extends State<KakaoMap> {
   }
 
   void _loadKakaoMapScript() {
-    final apiKey = dotenv.env['KAKAO_MAPS_API_KEY'];
+    const apiKey = String.fromEnvironment('KAKAO_MAPS_API_KEY');
     const scriptId = 'kakao-map-sdk';
 
     if (web.document.getElementById(scriptId) != null) {
