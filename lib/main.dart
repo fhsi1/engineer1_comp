@@ -3,10 +3,12 @@ import 'package:engineer1_comp/screens/corp_info_screen.dart';
 import 'package:engineer1_comp/screens/main_screen.dart';
 import 'package:engineer1_comp/screens/service_info_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
 
-void main() {
+Future<void> main() async {
+  await dotenv.load(fileName: ".env");
   usePathUrlStrategy();
   runApp(const MyApp());
 }

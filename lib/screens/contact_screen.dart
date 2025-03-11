@@ -1,6 +1,7 @@
 import 'package:engineer1_comp/widgets/animated_background.dart';
 import 'package:engineer1_comp/widgets/contact_form_field.dart';
 import 'package:engineer1_comp/widgets/gnb.dart';
+import 'package:engineer1_comp/widgets/kakao_map.dart';
 import 'package:flutter/material.dart';
 
 class ContactScreen extends StatelessWidget {
@@ -67,10 +68,10 @@ class ContactScreen extends StatelessWidget {
                           ],
                         ),
                       ),
-                      // ),
                       Flexible(
                         flex: 1,
                         child: Container(
+                          clipBehavior: Clip.hardEdge,
                           decoration: BoxDecoration(
                             border: Border.all(
                               color: Colors.grey.shade500,
@@ -79,7 +80,7 @@ class ContactScreen extends StatelessWidget {
                             borderRadius: BorderRadius.circular(24.0),
                           ),
                           child: Center(
-                            child: Text('MAP'),
+                            child: KakaoMap(),
                           ),
                         ),
                       ),
