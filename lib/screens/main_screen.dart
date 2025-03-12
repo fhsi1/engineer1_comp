@@ -1,5 +1,6 @@
 import 'package:engineer1_comp/widgets/sub_nav_button.dart';
 import 'package:flutter/material.dart';
+import 'package:seo/seo.dart';
 import 'package:video_player/video_player.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -42,6 +43,15 @@ class _MainScreenState extends State<MainScreen> {
       backgroundColor: Colors.white,
       body: Stack(
         children: [
+          Seo.head(tags: [
+            MetaTag(name: 'title', content: 'ENGINEER1'),
+            MetaTag(name: 'description', content: ''),
+            MetaTag(name: 'og:title', content: 'ENGINEER1'),
+            MetaTag(name: 'og:description', content: ''),
+            MetaTag(name: 'og:image', content: ''),
+            MetaTag(name: 'og:url', content: 'https://www.engineer1.net/'),
+            // LinkTag(rel: "canonical", href: 'canonical')
+          ], child: Container()),
           if (_controller.value.isInitialized)
             SizedBox.expand(
               child: FittedBox(
@@ -68,19 +78,22 @@ class _MainScreenState extends State<MainScreen> {
                 ),
                 const Spacer(),
                 Row(
-                  spacing: 40.0,
+                  spacing: 50.0,
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     GlobalNavButton(
                       title: 'ENGINEER1',
+                      icon: Icons.diversity_2_rounded,
                       onTap: () => context.go('/info'),
                     ),
                     GlobalNavButton(
                       title: 'Service',
+                      icon: Icons.settings_suggest_rounded,
                       onTap: () => context.go('/service'),
                     ),
                     GlobalNavButton(
                       title: 'Project',
+                      icon: Icons.apps_outage_rounded,
                       onTap: () {
                         showDialog(
                           context: context,
