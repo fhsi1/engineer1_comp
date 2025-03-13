@@ -37,6 +37,20 @@ Future<void> loadKakaoMapsAsync() {
   return completer.future;
 }
 
+@JS('kakao.maps.Marker')
+extension type Marker._(JSObject _) {
+  external Marker(MarkerOptions options);
+}
+
+@JS()
+@anonymous
+extension type MarkerOptions._(JSObject _) {
+  external factory MarkerOptions({
+    LatLng position,
+    Map map,
+  });
+}
+
 // --- KakaoMap Widget ---
 
 class KakaoMap extends StatefulWidget {
@@ -131,9 +145,16 @@ class _KakaoMapState extends State<KakaoMap> {
 
     await loadKakaoMapsAsync();
 
-    final center = LatLng(37.5665, 126.9780);
+    final center = LatLng(37.5528042865018, 126.922691072426);
     final options = MapOptions(center: center, level: 3);
     final map = Map(container, options);
+
+    final marker = Marker(
+      MarkerOptions(
+        position: center,
+        map: map,
+      ),
+    );
   }
 
   @override
