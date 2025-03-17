@@ -47,7 +47,7 @@ class MyApp extends StatelessWidget {
     );
 
     return MaterialApp.router(
-      title: 'engineer1',
+      title: 'ENGINEER1',
       debugShowCheckedModeBanner: false,
       routerConfig: router,
     );

@@ -58,9 +58,9 @@ class _MainScreenState extends State<MainScreen> {
           Container(
             color: Colors.white.withAlpha(200),
             child: Center(
-              child: Image.asset(
-                'assets/image/Engineer1_logo.png',
-                scale: 4,
+              child: SvgPicture.asset(
+                'assets/image/Engineer1_logo.svg',
+                height: 200,
               ),
             ),
           ),
