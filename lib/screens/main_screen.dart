@@ -1,6 +1,5 @@
 import 'package:engineer1_comp/widgets/sub_nav_button.dart';
 import 'package:flutter/material.dart';
-import 'package:seo/seo.dart';
 import 'package:video_player/video_player.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -43,15 +42,6 @@ class _MainScreenState extends State<MainScreen> {
       backgroundColor: Colors.white,
       body: Stack(
         children: [
-          Seo.head(tags: [
-            MetaTag(name: 'title', content: 'ENGINEER1'),
-            MetaTag(name: 'description', content: ''),
-            MetaTag(name: 'og:title', content: 'ENGINEER1'),
-            MetaTag(name: 'og:description', content: ''),
-            MetaTag(name: 'og:image', content: ''),
-            MetaTag(name: 'og:url', content: 'https://www.engineer1.net/'),
-            // LinkTag(rel: "canonical", href: 'canonical')
-          ], child: Container()),
           if (_controller.value.isInitialized)
             SizedBox.expand(
               child: FittedBox(
@@ -66,62 +56,68 @@ class _MainScreenState extends State<MainScreen> {
           else
             Container(color: Colors.white),
           Container(
-            color: Colors.white.withAlpha(100),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 150.0),
-            child: Column(
-              children: [
-                SvgPicture.asset(
-                  'assets/image/Engineer1_logo.svg',
-                  height: 100,
-                ),
-                const Spacer(),
-                Row(
-                  spacing: 50.0,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    GlobalNavButton(
-                      title: 'ENGINEER1',
-                      icon: Icons.diversity_2_rounded,
-                      onTap: () => context.go('/info'),
-                    ),
-                    GlobalNavButton(
-                      title: 'Service',
-                      icon: Icons.settings_suggest_rounded,
-                      onTap: () => context.go('/service'),
-                    ),
-                    GlobalNavButton(
-                      title: 'Project',
-                      icon: Icons.apps_outage_rounded,
-                      onTap: () {
-                        showDialog(
-                          context: context,
-                          barrierColor: Colors.white.withAlpha(200),
-                          builder: (context) {
-                            return ProjetScreen();
-                          },
-                        );
-                      },
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 40.0),
-                Row(
-                  spacing: 32.0,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    SubNavButton(
-                      title: 'Contact',
-                      onPressed: () => context.go('/contact'),
-                    ),
-                  ],
-                ),
-              ],
+            color: Colors.white.withAlpha(200),
+            child: Center(
+              child: Image.asset(
+                'assets/image/Engineer1_logo.png',
+                scale: 4,
+              ),
             ),
           ),
+          // Padding(
+          //   padding: const EdgeInsets.symmetric(vertical: 150.0),
+          //   child: Column(
+          //     children: [
+          // SvgPicture.asset(
+          //   'assets/image/Engineer1_logo.png',
+          //   height: 100,
+          // ),
+          // const Spacer(),
+          // Row(
+          //   spacing: 50.0,
+          //   mainAxisAlignment: MainAxisAlignment.center,
+          //   children: [
+          //     GlobalNavButton(
+          //       title: 'ENGINEER1',
+          //       icon: Icons.diversity_2_rounded,
+          //       onTap: () => context.go('/info'),
+          //     ),
+          //     GlobalNavButton(
+          //       title: 'Service',
+          //       icon: Icons.settings_suggest_rounded,
+          //       onTap: () => context.go('/service'),
+          //     ),
+          //     GlobalNavButton(
+          //       title: 'Project',
+          //       icon: Icons.apps_outage_rounded,
+          //       onTap: () {
+          //         showDialog(
+          //           context: context,
+          //           barrierColor: Colors.white.withAlpha(200),
+          //           builder: (context) {
+          //             return ProjetScreen();
+          //           },
+          //         );
+          //       },
+          //     ),
+          //   ],
+          // ),
+          // const SizedBox(height: 40.0),
+          // Row(
+          //   spacing: 32.0,
+          //   mainAxisAlignment: MainAxisAlignment.center,
+          //   children: [
+          //     SubNavButton(
+          //       title: 'Contact',
+          //       onPressed: () => context.go('/contact'),
+          //     ),
+          //   ],
+          // ),
         ],
       ),
+      //     ),
+      //   ],
+      // ),
     );
   }
 }
