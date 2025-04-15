@@ -20,7 +20,7 @@ class _MainScreenState extends State<MainScreen> {
   @override
   void initState() {
     super.initState();
-    _controller = VideoPlayerController.asset('assets/video/wave.mp4')
+    _controller = VideoPlayerController.asset('assets/video/background.webm')
       ..initialize().then((_) async {
         if (!mounted) return;
         await _controller.setVolume(0.0); // 무음 설정
