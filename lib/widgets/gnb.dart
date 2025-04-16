@@ -11,20 +11,17 @@ class GNB extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     return AppBar(
       toolbarHeight: 100.0,
-      backgroundColor: Colors.transparent,
-      surfaceTintColor: Colors.transparent,
-      shadowColor: Colors.transparent,
-      foregroundColor: Colors.transparent,
+      backgroundColor: Colors.white,
+      elevation: 0,
       scrolledUnderElevation: 0,
       leadingWidth: 40.0,
-      leading: SizedBox(),
       titleSpacing: 0.0,
-      centerTitle: false,
+      centerTitle: true,
       title: GestureDetector(
         onTap: () => context.go('/'),
         child: SvgPicture.asset(
-          'assets/image/Engineer1_logo.svg',
-          height: 32.0,
+          'assets/image/engineer1_gnb_logo.svg',
+          height: 43.0,
           fit: BoxFit.contain,
         ),
       ),
