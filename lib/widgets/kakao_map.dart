@@ -26,6 +26,7 @@ extension type MapOptions._(JSObject _) {
   external factory MapOptions({
     LatLng center,
     int level,
+    bool draggable,
   });
 }
 
@@ -146,7 +147,7 @@ class _KakaoMapState extends State<KakaoMap> {
     await loadKakaoMapsAsync();
 
     final center = LatLng(37.5528042865018, 126.922691072426);
-    final options = MapOptions(center: center, level: 3);
+    final options = MapOptions(center: center, level: 3, draggable: false);
     final map = Map(container, options);
 
     final marker = Marker(
