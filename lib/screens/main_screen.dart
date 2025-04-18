@@ -57,65 +57,65 @@ class _MainScreenState extends State<MainScreen> {
             Container(color: Colors.white),
           Container(
             color: Colors.white.withAlpha(200),
-            // child: Center(
-            //   child: SvgPicture.asset(
-            //     'assets/image/Engineer1_logo.svg',
-            //     height: 200,
-            //   ),
-            // ),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 150.0),
-            child: Column(
-              children: [
-                SvgPicture.asset(
-                  'assets/image/engineer1_logo.svg',
-                  height: 133.0,
-                ),
-                const Spacer(),
-                Row(
-                  spacing: 50.0,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    GlobalNavButton(
-                      title: 'ENGINEER1',
-                      icon: Icons.diversity_2_rounded,
-                      onTap: () => context.go('/info'),
-                    ),
-                    GlobalNavButton(
-                      title: 'Service',
-                      icon: Icons.settings_suggest_rounded,
-                      onTap: () => context.go('/service'),
-                    ),
-                    GlobalNavButton(
-                      title: 'Project',
-                      icon: Icons.apps_outage_rounded,
-                      onTap: () {
-                        showDialog(
-                          context: context,
-                          barrierColor: Colors.white.withAlpha(200),
-                          builder: (context) {
-                            return ProjetScreen();
-                          },
-                        );
-                      },
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 40.0),
-                Row(
-                  spacing: 32.0,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    SubNavButton(
-                      title: 'Contact',
-                      onPressed: () => context.go('/contact'),
-                    ),
-                  ],
-                ),
-              ],
+            child: Center(
+              child: SvgPicture.asset(
+                'assets/image/Engineer1_logo.svg',
+                height: 200,
+              ),
             ),
           ),
+          // Padding(
+          //   padding: const EdgeInsets.symmetric(vertical: 150.0),
+          //   child: Column(
+          //     children: [
+          //       SvgPicture.asset(
+          //         'assets/image/engineer1_logo.svg',
+          //         height: 133.0,
+          //       ),
+          //       const Spacer(),
+          //       Row(
+          //         spacing: 50.0,
+          //         mainAxisAlignment: MainAxisAlignment.center,
+          //         children: [
+          //           GlobalNavButton(
+          //             title: 'ENGINEER1',
+          //             icon: Icons.diversity_2_rounded,
+          //             onTap: () => context.go('/info'),
+          //           ),
+          //           GlobalNavButton(
+          //             title: 'Service',
+          //             icon: Icons.settings_suggest_rounded,
+          //             onTap: () => context.go('/service'),
+          //           ),
+          //           GlobalNavButton(
+          //             title: 'Project',
+          //             icon: Icons.apps_outage_rounded,
+          //             onTap: () {
+          //               showDialog(
+          //                 context: context,
+          //                 barrierColor: Colors.white.withAlpha(200),
+          //                 builder: (context) {
+          //                   return ProjetScreen();
+          //                 },
+          //               );
+          //             },
+          //           ),
+          //         ],
+          //       ),
+          //       const SizedBox(height: 40.0),
+          //       Row(
+          //         spacing: 32.0,
+          //         mainAxisAlignment: MainAxisAlignment.center,
+          //         children: [
+          //           SubNavButton(
+          //             title: 'Contact',
+          //             onPressed: () => context.go('/contact'),
+          //           ),
+          //         ],
+          //       ),
+          //     ],
+          //   ),
+          // ),
         ],
       ),
     );
