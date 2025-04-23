@@ -20,12 +20,18 @@ class _MainScreenState extends State<MainScreen> {
   @override
   void initState() {
     super.initState();
-    _controller = VideoPlayerController.asset('assets/video/background.mp4')
+    // _controller = VideoPlayerController.asset('assets/video/background.mp4')
+    _controller = VideoPlayerController.asset('assets/video/background2.webm')
       ..initialize().then((_) async {
         if (!mounted) return;
-        await _controller.setVolume(0.0); // 무음 설정
-        await _controller.setLooping(true);
-        await _controller.play().catchError((e) => debugPrint("재생 실패: $e"));
+        // await _controller.setVolume(0.0); // 무음 설정
+        // await _controller.setLooping(true);
+        // await _controller.play().catchError((e) => debugPrint("재생 실패: $e"));
+
+        // TODO: await 제거 배포 확인
+        _controller.setVolume(0.0);
+        _controller.setLooping(true);
+        _controller.play().catchError((e) => debugPrint("재생 실패: $e"));
         setState(() {});
       });
   }
